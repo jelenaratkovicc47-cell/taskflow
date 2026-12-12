@@ -58,6 +58,7 @@ def create_app(path: Path | None = None) -> FastAPI:
 
     app = FastAPI(title="TaskFlow", lifespan=lifespan)
     app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
+    app.mount("/theme", StaticFiles(directory=APP_DIR.parent / "docs" / "theme"), name="theme")
 
     @app.get("/")
     def board(request: Request, assignee: str = "", priority: str = ""):

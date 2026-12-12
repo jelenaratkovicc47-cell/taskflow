@@ -1,0 +1,74 @@
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-inline-start: auto;
+}
+
+.theme-toggle[hidden] { display: none; }
+.theme-toggle span { margin-inline-end: .2rem; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #fafafa;
+  background: #101010;
+  --accent: #f5f5f5;
+  --border: #515151;
+  --muted: #c6c6c6;
+  --surface: #1c1c1c;
+  --raised: #292929;
+  --hover: #363636;
+}
+
+[data-theme="dark"] :focus-visible { outline-color: white; }
+
+[data-theme="dark"] :is(.site-header, .panel, .metric, .card, .button, button, input, select, textarea) {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] :is(.column, .count, .dashboard-table thead, .workflow-track) {
+  background: var(--raised);
+}
+
+[data-theme="dark"] .site-header nav a:is(:hover, [aria-current]),
+[data-theme="dark"] :is(.button, button):hover,
+[data-theme="dark"] .theme-toggle[aria-pressed="true"] {
+  background: var(--hover);
+  color: white;
+}
+
+[data-theme="dark"] .primary {
+  color: #121212;
+  background: #ededed;
+  border-color: transparent;
+}
+
+[data-theme="dark"] .primary:hover {
+  color: #121212;
+  background: white;
+}
+
+[data-theme="dark"] .brand-mark { background-color: #525252; }
+[data-theme="dark"] .card:hover { border-color: var(--accent); }
+[data-theme="dark"] :is(.metric-icon, .avatar, .priority) { color: #f5f5f5; background: #393939; }
+[data-theme="dark"] .priority.medium { background: #535353; }
+[data-theme="dark"] .priority.high { color: #141414; background: #e5e5e5; }
+[data-theme="dark"] .error { color: #fafafa; }
+[data-theme="dark"] [aria-invalid="true"] { border-color: #eee; }
+
+[data-theme="dark"] :is(.status-to-do, .status-in-progress, .status-in-review, .status-done) {
+  --status-text: #f5f5f5;
+  --status-bg: #393939;
+}
+
+[data-theme="dark"] .status-to-do { --status-fill: #999; }
+[data-theme="dark"] .status-in-progress { --status-fill: #ccc; }
+[data-theme="dark"] .status-in-review { --status-fill: #b5b5b5; }
+[data-theme="dark"] .status-done { --status-fill: #f1f1f1; }
+
+[data-theme="dark"] .completion-panel { background: radial-gradient(ellipse at top right, #424242, #242424 74%); }
+[data-theme="dark"] .completion-copy p { color: #dedede; }
+[data-theme="dark"] .completion-ring { background: conic-gradient(#f0f0f0 var(--completion), #626262 0); }
+[data-theme="dark"] .completion-ring span { background: #303030; }

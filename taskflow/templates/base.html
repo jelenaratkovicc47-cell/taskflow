@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %} · TaskFlow</title>
   <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('theme', path='theme.css') }}">
+  <script src="{{ url_for('theme', path='theme.js') }}"></script>
 </head>
 <body>
   <header class="site-header">
@@ -14,7 +16,10 @@
         <a href="{{ url_for('board') }}" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Board</a>
         <a href="{{ url_for('dashboard') }}" {% if request.url.path == '/dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
       </nav>
-      <a class="button primary" href="{{ url_for('new_task') }}"><span aria-hidden="true">+</span> New task</a>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" hidden><span aria-hidden="true">◐</span> Dark mode</button>
+        <a class="button primary" href="{{ url_for('new_task') }}"><span aria-hidden="true">+</span> New task</a>
+      </div>
     </div>
   </header>
   <main class="shell">{% block content %}{% endblock %}</main>

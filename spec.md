@@ -26,6 +26,10 @@ TaskFlow serves one simulated project. A FastAPI app renders a plain HTML board,
 
 Show field-specific explanations and preserve entered values when a form is invalid. Return HTTP 422 for missing or invalid input, 409 for a duplicate task ID, and 404 for a task that does not exist. Invalid submissions preserve stored tasks and history. Use HTTP 303 after successful form submissions so refreshing the destination does not resubmit the form.
 
+### Theme preference
+
+TaskFlow starts in day mode. The shared header has a **Dark mode** button that switches the Board and Dashboard to grayscale dark mode. Activating the button again restores day mode. The browser remembers the choice when navigating or reloading. The read-only public preview offers the same toggle for its dashboard and sample board. [TF-8](https://jelenaratkovicc47.atlassian.net/browse/TF-8)
+
 ## Acceptance checks
 
 | Requirement | Verification |
@@ -34,6 +38,7 @@ Show field-specific explanations and preserve entered values when a form is inva
 | Clear validation and duplicate handling | Submit missing or blank fields, unsupported values, and a duplicate ID. Verify the response identifies the problem and the task count stays unchanged. |
 | Status and history | Move a task between two columns, then move it back. Verify its placement and the previous status, new status, and time of both entries. Repeating the current status leaves the history count unchanged. |
 | Counts, filters, and recent tasks | Use a known set of tasks to check exact dashboard counts, completion percentage, and per-assignee open workload. Exclude Done tasks from the open counts and verify single and combined board filters. Check recent task ordering and the five-task limit. Confirm that an empty project shows zero totals. |
+| Theme preference | Start in day mode, enable dark mode, navigate from the Dashboard to the Board, and reload. Confirm the button remains pressed and the dark palette persists. Turn it off and confirm both pages return to their day palette. |
 | Sample data and persistence | Run the seed script on a fresh database and confirm 60 tasks across six assignees with the required variety. Repeat the seed without increasing the count. Reopen the same file through a fresh app instance and verify a saved task and its history. |
 | Reproducible run and CI | Follow the README from a clean environment. Verify the board in a browser and confirm pytest passes in GitHub Actions. |
 | Assessment evidence | Verify the real Jira issue has dated progress updates and links to the repository, CI run, and final report. |
